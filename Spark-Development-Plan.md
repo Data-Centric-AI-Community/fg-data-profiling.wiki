@@ -29,6 +29,13 @@ Phases :
 1. Develop end to end ProfileReport function that handles only numeric spark rows (simplest)
 2. Handle more complex spark datatypes (date, boolean, url)
 
+### Considerations
+
+#### Native spark functions, or koalas APIs? 
+
+Need to explore how rich the koalas APIs are, and whether they are able to probably express most of what we need to do. Would it be ok if some functions are in koalas while others are in spark calls?
+
+
 ### Implementation Analysis
 
 In the following implementation section, we map out the  actual operations and function calls that need to be replaced. There are 7 inner function calls within describe() that we will need to modify. These functions are the main profiling tools and would comprise the main bulk of the work. We have to look at each function and their nested funtion calls, and recursively do the same analysis for every nested function call.
