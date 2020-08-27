@@ -81,6 +81,8 @@ Pandas to Spark Changes (old -> new) :
 Function calls:
 * 1. get_series_descriptions(df, pbar) 
 * 2. [to-do] calculate_correlation(df, variables, correlation_name)
+ * pearson, spearman correlation - https://spark.apache.org/docs/latest/api/python/_modules/pyspark/ml/stat.html#Correlation
+ * phik - using phik library + podmon + sparkhistogrammar -https://nbviewer.jupyter.org/github/kaveio/phik/blob/master/python/phik/notebooks/phik_tutorial_spark.ipynb
 * 3. [to-do] get_scatter_matrix(df, variables)
 * 4. [to-do] get_table_stats(df, variable_stats)
 * 5. [to-do] get_missing_diagrams(df, table_stats)
