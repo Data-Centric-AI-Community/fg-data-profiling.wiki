@@ -35,10 +35,14 @@ Phases :
 
 Need to explore how rich the koalas APIs are, and whether they are able to probably express most of what we need to do. Would it be ok if some functions are in koalas while others are in spark calls?
 
+### Testing framework
 
+Use pyspark containers to run CI tests - https://hub.docker.com/r/godatadriven/pyspark
+TO-DO write tests and testing framework
+ 
 ### Implementation Analysis
 
-In the following implementation section, we map out the  actual operations and function calls that need to be replaced. There are 7 inner function calls within describe() that we will need to modify. These functions are the main profiling tools and would comprise the main bulk of the work. We have to look at each function and their nested funtion calls, and recursively do the same analysis for every nested function call.
+In the following implementation section, we map out the actual operations and function calls that need to be replaced. There are 7 inner function calls within describe() that we will need to modify. These functions are the main profiling tools and would comprise the main bulk of the work. We have to look at each function and their nested funtion calls, and recursively do the same analysis for every nested function call.
 
 How the section is indexed - the 7 main functions of describe :
 * 1. get_series_descriptions(df, pbar) 
