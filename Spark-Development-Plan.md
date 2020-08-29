@@ -1,6 +1,9 @@
 ### Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
 
+### Current Status
+* Design the attributes and methods of the new abstract GenericDataFrame and GenericSeries classes - as we will refactor out the implementations in correlations.py, describe.py and summary.py into these class methods, we need to figure out what minimal set of methods GenericDataFrame and GenericSeries should have.
+
 ### Constraints 
 * As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply usual profile report.
 * Also, we need to assume that we can only perform read operations on the spark dataframe, and not modifying/write functions so as not to inadvertently crash the user's spark server.
