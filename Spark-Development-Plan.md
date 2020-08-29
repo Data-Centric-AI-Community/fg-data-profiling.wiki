@@ -247,8 +247,8 @@ ____
 Abstract implementation of DataFrame that encapsulates the underlying dataframe (whether its pandas or spark), and depending on the concrete class calls the correct set of functions for that dataframe type. This makes it simple to add new backends as we would just need to create a new concrete DataFrame class (ie KoalasDataFrame) that subclasses this base class and implements all the methods within and it would be profiled seamlessly within the usual workflow.
 
 __Attributes__
-df - {pandas.DataFrame, pyspark.DataFrame},actual dataframe provided
-type - {"pandas","spark"}
+* df - {pandas.DataFrame, pyspark.DataFrame},actual dataframe provided
+* type - {"pandas","spark"}
 
 __Methods__
 * get_columns - get columns of dataframe
