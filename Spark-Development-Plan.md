@@ -79,8 +79,8 @@ Signature Changes :
 We will likely need to get a copy of the dataframe as well as the SparkSession object so that we can run spark.sql("...") functions
 
 Pandas to Spark Changes (old -> new) :
-* df.columns -> spark_df.schema.names
-* df.empty -> df.head(1).isEmpty
+* df.columns -> GenericDataframe.get_columns
+* df.empty -> GenericDataframe.is_empty
 
 Function calls:
 * 1. get_series_descriptions(df, pbar) 
@@ -126,16 +126,13 @@ ____
     """
     
 Pandas to Spark Changes (old -> new) :
-* df.columns -> spark_df.schema.names
-* df.empty -> df.head(1).isEmpty
-* series.fillna(np.nan) -> do not replace NaN as we have no way of operating on the original dataframe. We could save a copy to local if needed but not preferred
-
+* series.fillna(np.nan) -> GenericSeries.fillna
 
 Function Calls :
-* 1.1.1[in prog] get_var_type(series)
-* 1.1.2[to-do] describe_supported(series, series_description)
-* 1.1.3 [to-do] describe_unsupported(series, series_description)
-* 1.1.4 [to-do] histogram compute(finite_values, n_unique, name="histogram")
+* 1.1.1 [Planning Done] get_var_type(series)
+* 1.1.2 [Planning Done] describe_supported(series, series_description)
+* 1.1.3 [Planning Done] describe_unsupported(series, series_description)
+* 1.1.4 [refactored] histogram_compute(finite_values, n_unique, name="histogram")
 * 1.1.5 [to-do] numeric_stats_pandas(series: pd.Series)
 * 1.1.6 [to-do] numeric_stats_numpy(present_values)
 * 1.1.7 [to-do] describe_numeric_1d(series: pd.Series, series_description: dict)
@@ -161,16 +158,111 @@ ____
         The series updated with the variable type included.
     """
     
+
+Pandas to Spark Changes (old -> new) :
+get_var_types will call the Series class functions (i.e. series.get_counts, series.is_boolean, instead of get_counts and is_boolean) instead
+
 Function calls :
-* 1.1.1.1 [in prog] get_counts(series)
-* 1.1.1.2 [Proposed Phase 2] is_boolean(series, series_description)
-* 1.1.1.3 is_numeric(series, series_description)   
-* 1.1.1.4 [Proposed Phase 2] is_date(series)
-* 1.1.1.5 [Proposed Phase 2] is_url(series, series_description)
-* 1.1.1.6 [Proposed Phase 2] is_path(series, series_description)
+* [Refactored into new class GenericSeries] get_counts(series)
+* [Refactored into new class GenericSeries] is_boolean(series, series_description)
+* [Refactored into new class GenericSeries] is_numeric(series, series_description)   
+* [Refactored into new class GenericSeries] is_date(series)
+* [Refactored into new class GenericSeries] is_url(series, series_description)
+* [Refactored into new class GenericSeries] is_path(series, series_description)
+
+#### 1.1.2 def describe_supported(series: pd.Series, series_description: dict) -> dict:
+
+        """Describe a supported series.
+        Args:
+            series: The Series to describe.
+            series_description: The dict containing the series description so far.
+        Returns:
+            A dict containing calculated series description values.
+        """
+
+        length -> GenericSeries.get_count()
+        count -> GenericSeries.get_count(exclude_nan=True)
+
+#### 1.1.3 def describe_unsupported(series: pd.Series, series_description: dict):
+        """Describe an unsupported series.
+        Args:
+            series: The Series to describe.
+            series_description: The dict containing the series description so far.
+        Returns:
+            A dict containing calculated series description values.
+        """
+Pandas to Spark Changes (old -> new) :
+length -> GenericSeries.get_count()
+count -> GenericSeries.get_count(exclude_nan=True)
+series.memory_usage(deep=config["memory_deep"].get(bool)) -> GenericSeries.get_memory_usage()
+
+#### 1.1.5 
+
+
+#### 1.1.5
+
+* histogram_compute(finite_values, series_description["n_unique"]) -> GenericSeries.get_histogram(finite_values, series_description["n_unique"])
+
+____ 
+
+## New Classes
+
+PandasDataFrame Classes
+
+Abstract Class 
+GenericDataFrame
+* get_columns
+* is_empty
+* 
+
+Concrete Classes
+PandasDataFrame
+* get_columns
+* is_empty
+
+SparkDataFrame
+* df.empty 
+* is_empty
+
+
+Series Classes
+Base Class 
+GenericSeries
+Methods
+* get_counts(exclude_nan=True) 
+- having the exclude_nan function removes the need to create another get_count_without_nan function
+* is_boolean
+* is_numeric
+* is_url
+* is_path
+* is_file
+* is_image
+* fillna
+- for pandas .fillna, for spark, likely lazily replace nan here
+* get_memory_usage
+* histogram_compute 
+
+SubClasses 
+PandasSeries
+* get_counts(exclude_nan=True) - 
+* fillna
+* get_memory_usage
+* histogram_compute
+
+SparkSeries
+* get_counts(exclude_nan=True)
+* fillna
+* get_memory_usage
+* histogram_compute -(likely use sparkHistogrammer here)
+
+PandasDataFrame
+
+
 
 Final Implementation Plan : 
-TO-DO
-....
 
-work in progress
+PandasDataFrame
+* get_counts()
+
+SeriesDataFrame
+*
