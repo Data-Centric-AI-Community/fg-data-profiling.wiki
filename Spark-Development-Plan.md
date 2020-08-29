@@ -83,8 +83,8 @@ Pandas to Spark Changes (old -> new) :
 * df.empty -> GenericDataframe.is_empty
 
 Function calls:
-* 1. get_series_descriptions(df, pbar) 
-* 2. [to-do] calculate_correlation(df, variables, correlation_name)
+* 1. [done] get_series_descriptions(df, pbar) 
+* 2. [done] calculate_correlation(df, variables, correlation_name)
   * pearson, spearman correlation - https://spark.apache.org/docs/latest/api/python/_modules/pyspark/ml/stat.html#Correlation
   * phik - using phik, podmon and sparkhistogrammar libraries https://nbviewer.jupyter.org/github/kaveio/phik/blob/master/python/phik/notebooks/phik_tutorial_spark.ipynb
   * cramers, kendall - #TO-DO
@@ -110,8 +110,7 @@ Pandas to Spark Changes (old -> new) :
 Function calls :
 * 1.1 describe_1d
 
-Final Implementation Plan : 
-No change
+
 ____
 
 #### 1.1 def describe_1d(series: pd.Series) -> dict:
@@ -132,20 +131,21 @@ Function Calls :
 * 1.1.1 [Planning Done] get_var_type(series)
 * 1.1.2 [Planning Done] describe_supported(series, series_description)
 * 1.1.3 [Planning Done] describe_unsupported(series, series_description)
-* 1.1.4 [refactored] histogram_compute(finite_values, n_unique, name="histogram")
-* 1.1.5 [to-do] numeric_stats_pandas(series: pd.Series)
-* 1.1.6 [to-do] numeric_stats_numpy(present_values)
-* 1.1.7 [to-do] describe_numeric_1d(series: pd.Series, series_description: dict)
-* 1.1.8 [Proposed Phase 2] describe_date_1d(series: pd.Series, series_description: dict)
-* 1.1.9 [Proposed Phase 2] describe_categorical_1d(series: pd.Series, series_description: dict)
-* 1.1.10 [Proposed Phase 2] describe_url_1d(series: pd.Series, series_description: dict)
-* 1.1.11 [Proposed Phase 2] describe_file_1d(series: pd.Series, series_description: dict) 
-* 1.1.12 [Proposed Phase 2] describe_path_1d(series: pd.Series, series_description: dict) 
-* 1.1.13 [Proposed Phase 2] describe_image_1d(series: pd.Series, series_description: dict)
-* 1.1.14 [Proposed Phase 2] describe_boolean_1d(series: pd.Series, series_description: dict)
 
-Final Implementation Plan : 
-TO-DO
+__Function calls that will be refactored as methods in GenericSeries__ 
+* histogram_compute(finite_values, n_unique, name="histogram")
+* numeric_stats_pandas(series: pd.Series)
+* numeric_stats_numpy(present_values)
+* describe_numeric_1d(series: pd.Series, series_description: dict)
+* describe_date_1d(series: pd.Series, series_description: dict)
+* describe_categorical_1d(series: pd.Series, series_description: dict)
+* describe_url_1d(series: pd.Series, series_description: dict)
+* describe_file_1d(series: pd.Series, series_description: dict) 
+* describe_path_1d(series: pd.Series, series_description: dict) 
+* describe_image_1d(series: pd.Series, series_description: dict)
+* describe_boolean_1d(series: pd.Series, series_description: dict)
+
+
 ____
 #### 1.1.1 def get_var_type(series)
     """Get the variable type of a series.
@@ -160,7 +160,7 @@ ____
     
 
 Pandas to Spark Changes (old -> new) :
-get_var_types will call the Series class functions (i.e. series.get_counts, series.is_boolean, instead of get_counts and is_boolean) instead
+get_var_types will be refactored into a GenericSeries.determine_type() function that will attempt to automatically determine the type of that series and contain the old is_numeric, is_boolean functions
 
 Function calls :
 * [Refactored into new class GenericSeries] get_counts(series)
@@ -182,6 +182,11 @@ Function calls :
 
         length -> GenericSeries.get_count()
         count -> GenericSeries.get_count(exclude_nan=True)
+        
+Pandas to Spark Changes (old -> new) :
+length -> GenericSeries.get_count()
+count -> GenericSeries.get_count(exclude_nan=True)
+
 
 #### 1.1.3 def describe_unsupported(series: pd.Series, series_description: dict):
         """Describe an unsupported series.
@@ -195,74 +200,137 @@ Pandas to Spark Changes (old -> new) :
 length -> GenericSeries.get_count()
 count -> GenericSeries.get_count(exclude_nan=True)
 series.memory_usage(deep=config["memory_deep"].get(bool)) -> GenericSeries.get_memory_usage()
+____ 
 
-#### 1.1.5 
 
+#### 2 def calculate_correlation( df: pd.DataFrame, variables: dict, correlation_name: str) -> Union[pd.DataFrame, None]:
+    """Calculate the correlation coefficients between variables for the correlation types selected in the config
+        (pearson, spearman, kendall, phi_k, cramers).
 
-#### 1.1.5
+        Args:
+            variables: A dict with column names and variable types.
+            df: The DataFrame with variables.
+            correlation_name:
 
-* histogram_compute(finite_values, series_description["n_unique"]) -> GenericSeries.get_histogram(finite_values, series_description["n_unique"])
+        Returns:
+            The correlation matrices for the given correlation measures. Return None if correlation is empty.
+        """
+Pandas to Spark Changes (old -> new) : 
+New strategy, wrap around GenericDataFrame correlate_X functions to simplify correlations 
+
+```
+def calculate_correlation( df: pd.DataFrame, variables: dict, correlation_name: str) -> Union[pd.DataFrame, None]:
+    correlation_mapping = {
+    "pearson": df.correlate_pearson, 
+    "spearman" : df.correlate_spearman, 
+    "kendall" : df.correlate_kendall, 
+    "phi_k" : df.correlate phik, 
+    "cramers" : df.correlate_spearman 
+    }
+
+    corr_function = correlation_mapping[correlation_name]
+
+    return corr_function(variables)
+```
+___
+#### 3. get_scatter_matrix(df, variables):
+Pandas to Spark Changes (old -> new) : 
+df.dropna(subset=continuous_variables) -> GenericDataframe.dropna
+for x in targets... ... scatter_pairwise(df[x], df[y], x, y) -> GenericDataframe.get_scatter_matrix
 
 ____ 
 
-## New Classes
+## New Class [DataFrame]
 
-PandasDataFrame Classes
+____
+### GenericDataFrame [Abstract Class]
+Abstract implementation of DataFrame that encapsulates the underlying dataframe (whether its pandas or spark), and depending on the concrete class calls the correct set of functions for that dataframe type. This makes it simple to add new backends as we would just need to create a new concrete DataFrame class (ie KoalasDataFrame) that subclasses this base class and implements all the methods within and it would be profiled seamlessly within the usual workflow.
 
-Abstract Class 
-GenericDataFrame
-* get_columns
-* is_empty
+__Attributes__
+df - {pandas.DataFrame, pyspark.DataFrame},actual dataframe provided
+type - {"pandas","spark"}
+
+__Methods__
+* get_columns - get columns of dataframe
+* is_empty - determine if dataframe is empty
+* correlate_pearson - compute pearson correlation
+* correlate_phik - compute phik correlation
+* correlate_cramer - compute cramer correlation
+* correlate_kendall - compute kendall correlation
+* correlate_spearman - compute spearman correlation
+* dropna - return dataframe with all nans droped
+* get_scatter_matrix - get scatter matrix of dataframe
 * 
 
-Concrete Classes
-PandasDataFrame
-* get_columns
-* is_empty
+### PandasDataFrame(GenericDataFrame) [Concrete Class]
+contains concrete implementations of the GenericDataFrame for pandas bindings 
 
-SparkDataFrame
-* df.empty 
-* is_empty
+Example Function Implementation
+```
+def get_columns(self):
+    return df.columns
+```
 
+### SparkDataFrame(GenericDataFrame) [Concrete Class]
+contains concrete implementations of the GenericDataFrame for spark bindings 
 
-Series Classes
-Base Class 
-GenericSeries
+Example Function Implementation
+```
+def get_columns(self):
+    return df.schema.names
+```
+
+____
+## New Class [Series]
+
+### GenericSeries [Abstract Class]
+Similar to GenericDataFrame, but for the series within the dataframe. Contains functions to profile and compute the series properly.
+
+Attributes
+* series - underlying series object 
+* series_description - dictionary that contains series info
+* type -> str, "numeric","boolean"... etc, or None, determined using class method determine_type
+* backend -> {"spark","pandas"}
+
 Methods
+* determine_type [class method]
+    - replaces get_var_type function, determines the type of the column series using functions like is_boolean, is_numeric.
+    - Inner Scoped Functions : 
+        - is_boolean
+        - is_numeric
+        - is_date
+        - is_url
+        - is_path
+        - is_image
 * get_counts(exclude_nan=True) 
-- having the exclude_nan function removes the need to create another get_count_without_nan function
-* is_boolean
-* is_numeric
-* is_url
-* is_path
-* is_file
-* is_image
+    * returns the count of the column
+    - having the exclude_nan function removes the need to create another get_count_without_nan function
 * fillna
-- for pandas .fillna, for spark, likely lazily replace nan here
+    - for pandas .fillna, for spark, likely lazily replace nan here
 * get_memory_usage
 * histogram_compute 
+* describe_series()
+  * describe_numeric_1d(series: pd.Series, series_description: dict)
+  * describe_date_1d(series: pd.Series, series_description: dict)
+  * describe_categorical_1d(series: pd.Series, series_description: dict)
+  * describe_url_1d(series: pd.Series, series_description: dict)
+  * describe_file_1d(series: pd.Series, series_description: dict) 
+  * describe_path_1d(series: pd.Series, series_description: dict) 
+  * describe_image_1d(series: pd.Series, series_description: dict)
+  * describe_boolean_1d(series: pd.Series, series_description: dict)
 
-SubClasses 
-PandasSeries
-* get_counts(exclude_nan=True) - 
-* fillna
-* get_memory_usage
-* histogram_compute
+### SparkSeries(GenericSeries) [Concrete Class]
+Unique Attributes 
+* type -> str, "numeric","boolean"... etc, or None
 
-SparkSeries
-* get_counts(exclude_nan=True)
-* fillna
-* get_memory_usage
-* histogram_compute -(likely use sparkHistogrammer here)
+Unique Methods
+* histogram_compute -(likely use sparkHistogrammer here)ns
 
-PandasDataFrame
+### PandasSeries(GenericSeries) [Concrete Class]
 
+Unique Attributes
+* implementation_type -> {"pandas", "numpy"}
 
+Unique Methods
+* get_numeric_stats - if implementation_type == "pandas
 
-Final Implementation Plan : 
-
-PandasDataFrame
-* get_counts()
-
-SeriesDataFrame
-*
