@@ -235,8 +235,11 @@ def calculate_correlation( df: pd.DataFrame, variables: dict, correlation_name: 
 ___
 #### 3. get_scatter_matrix(df, variables):
 Pandas to Spark Changes (old -> new) : 
-df.dropna(subset=continuous_variables) -> GenericDataframe.dropna
-for x in targets... ... scatter_pairwise(df[x], df[y], x, y) -> GenericDataframe.get_scatter_matrix
+* df.dropna(subset=continuous_variables) -> GenericDataframe.dropna
+``` 
+for x in targets... ...
+       scatter_pairwise(df[x], df[y], x, y)
+``` -> GenericDataframe.get_scatter_matrix
 
 ____ 
 
