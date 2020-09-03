@@ -86,12 +86,12 @@ Pandas to Spark Changes (old -> new) :
 * df.empty -> GenericDataframe.is_empty
 
 Function calls:
-* 1. [done] get_series_descriptions(df, pbar) 
-* 2. [done] calculate_correlation(df, variables, correlation_name)
+* 1. [✓] get_series_descriptions(df, pbar) 
+* 2. [✓] calculate_correlation(df, variables, correlation_name)
 * 3. [to-do] get_scatter_matrix(df, variables)
 * 4. [to-do] get_table_stats(df, variable_stats)
 * 5. [to-do] get_missing_diagrams(df, table_stats)
-* 6. [to-do] get_sample(df)
+* 6. [✓] get_sample(df)
 * 7. [to-do] get_duplicates(df, supported_columns)
  
 Final Implementation Plan : 
