@@ -239,6 +239,15 @@ Pandas to Spark Changes (old -> new) :
 * for x in targets... ... \ scatter_pairwise(df[x], df[y], x, y) -> GenericDataframe.get_scatter_matrix
 ____ 
 
+#### 6. get_sample(df):
+
+* random `number = 10; df.sample(withReplacement=False, number / df.count)`
+* head: `df.head(n)`
+* tail: unavailable out of the box
+https://spark.apache.org/docs/2.1.0/api/python/pyspark.sql.html
+
+____ 
+
 ## New Class [DataFrame]
 
 ____
