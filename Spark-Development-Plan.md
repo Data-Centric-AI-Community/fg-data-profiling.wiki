@@ -128,10 +128,10 @@ Pandas to Spark Changes (old -> new) :
 * series.fillna(np.nan) -> GenericSeries.fillna
 
 Function Calls :
-* 1.1.1 [Planning Done] get_var_type(series)
-* 1.1.2 [Planning Done] describe_counts(series, summary)
-* 1.1.3 [Planning Done] describe_supported(series, summary)
-* 1.1.4 [Planning Done] describe_unsupported(series, summary)
+* 1.1.1 [✓] get_var_type(series)
+* 1.1.2 [✓] describe_counts(series, summary)
+* 1.1.3 [✓] describe_supported(series, summary)
+* 1.1.4 [✓] describe_unsupported(series, summary)
 
 __Function calls that will be refactored as methods in GenericSeries__ 
 * histogram_compute(finite_values, n_unique, name="histogram")
