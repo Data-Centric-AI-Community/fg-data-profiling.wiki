@@ -129,8 +129,9 @@ Pandas to Spark Changes (old -> new) :
 
 Function Calls :
 * 1.1.1 [Planning Done] get_var_type(series)
-* 1.1.2 [Planning Done] describe_supported(series, series_description)
-* 1.1.3 [Planning Done] describe_unsupported(series, series_description)
+* 1.1.2 [Planning Done] describe_counts(series, summary)
+* 1.1.3 [Planning Done] describe_supported(series, summary)
+* 1.1.4 [Planning Done] describe_unsupported(series, summary)
 
 __Function calls that will be refactored as methods in GenericSeries__ 
 * histogram_compute(finite_values, n_unique, name="histogram")
@@ -170,7 +171,21 @@ Function calls :
 * [Refactored into new class GenericSeries] is_url(series, series_description)
 * [Refactored into new class GenericSeries] is_path(series, series_description)
 
-#### 1.1.2 def describe_supported(series: pd.Series, series_description: dict) -> dict:
+#### 1.1.2 def describe_counts(series, summary)
+
+This function counts the frequencies of occurences per value:
+
+[Spark Example](https://stackoverflow.com/questions/42451189/how-to-calculate-the-counts-of-each-distinct-value-in-a-pyspark-dataframe) 
+```
+import pandas as pd
+import pyspark.sql.functions as F
+
+n = 10
+colm = 'variable'
+return pd.DataFrame(spark_df.select(colm).groupBy(colm).count().orderBy(F.desc_nulls_first("count")).head(n),columns=["value","count"]) 
+```
+
+#### 1.1.3 def describe_supported(series: pd.Series, series_description: dict) -> dict:
 
         """Describe a supported series.
         Args:
@@ -188,7 +203,7 @@ length -> GenericSeries.get_count()
 count -> GenericSeries.get_count(exclude_nan=True)
 
 
-#### 1.1.3 def describe_unsupported(series: pd.Series, series_description: dict):
+#### 1.1.4 def describe_unsupported(series: pd.Series, series_description: dict):
         """Describe an unsupported series.
         Args:
             series: The Series to describe.
