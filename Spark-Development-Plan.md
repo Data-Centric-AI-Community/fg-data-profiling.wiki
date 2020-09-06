@@ -275,14 +275,18 @@ __Attributes__
 
 __Methods__
 * get_columns - get columns of dataframe
+* count - get number of rows in dataframe  (-> mimics spark df.count() syntax, and __len__ implementation below mimics python syntax)
 * is_empty - determine if dataframe is empty
+* get duplicates 
 * correlate_pearson - compute pearson correlation
 * correlate_phik - compute phik correlation
 * correlate_cramer - compute cramer correlation
 * correlate_kendall - compute kendall correlation
 * correlate_spearman - compute spearman correlation
 * dropna - return dataframe with all nans droped
-* get_scatter_matrix - get scatter matrix of dataframe
+* [propos as function] get_scatter_matrix - get scatter matrix of dataframe
+
+* __len__ - return .count function
 
 
 ### PandasDataFrame(GenericDataFrame) [Concrete Class]
