@@ -260,6 +260,11 @@ Pandas to Spark Changes (old -> new) :
 * len(df) -> GenericDataframe.count 
 * len(df.columns) ->  len(GenericDataframe.get_columns)
 * df.duplicates() -> GenericDataframe.get_duplicates
+
+#### 5. get_missing_diagrams
+Missing diagrams relies heavily on the missingno library for plotting -> probably need to find a replacement library that does this well for spark
+Perhaps using koalas libraries will work here
+
 ____ 
 #### 6. get_sample(df):
 
@@ -271,7 +276,11 @@ https://spark.apache.org/docs/2.1.0/api/python/pyspark.sql.html
 ____ 
 
 #### 7. get_duplicates(df: pd.DataFrame, supported_columns) -> Optional[pd.DataFrame]
-
+* df.duplicated(subset=supported_columns, keep=False)
+                .groupby(supported_columns)
+                .size()
+                .reset_index(name="count")
+                .nlargest(n_head, "count")
 ____ 
 
 ## New Class [DataFrame]
