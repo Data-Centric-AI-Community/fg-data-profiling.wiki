@@ -1,10 +1,17 @@
 ### Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
 
-### Current Status
-* Design the attributes and methods of the new abstract GenericDataFrame and GenericSeries classes - as we will refactor out the implementations in correlations.py, describe.py and summary.py into these class methods, we need to figure out what minimal set of methods GenericDataFrame and GenericSeries should have.
 
-### Constraints 
+### Progress
+
+
+Phases : 
+1. [Here] Refactor and implement GenericDataFrame and GenericSeries to enable backend switching, and get library working with 
+2. Refactor and Implement Correlations to enable backend switching
+3. Develop Spark backends for GenericDataframe and Generic Series
+4. Develop Correlations backend for spark
+
+### General Constraints 
 * As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply usual profile report.
 * Also, we need to assume that we can only perform read operations on the spark dataframe, and not modifying/write functions so as not to inadvertently crash the user's spark server.
 
@@ -24,13 +31,6 @@ For hash_dataframe(df), we will need to figure out a way to generate a hash a sp
 
 For preprocess(df), this method modifies the original dataframe. Since we probably can't do this on spark efficiently (modify and write into spark backend), I'd propose to not rewrite this function for spark.
 
-### Proposed Phases of Function Development
-
-Since there is quite a lot of work to do in describe_df and hash_dataframe, we can break it down into two phases - in the first phase, we will develop an end to end pipeline that only handles spark numeric types. Once that is done, we can start supporting more data types.
-
-Phases : 
-1. Develop end to end ProfileReport function that handles only numeric spark rows (simplest)
-2. Handle more complex spark datatypes (date, boolean, url)
 
 ### Considerations
 
@@ -89,10 +89,10 @@ Function calls:
 * 1. [✓] get_series_descriptions(df, pbar) 
 * 2. [✓] calculate_correlation(df, variables, correlation_name)
 * 3. [✓] get_scatter_matrix(df, variables)
-* 4. [✓ get_table_stats(df, variable_stats)
-* 5. [Might be hard because of missingno library dependency] get_missing_diagrams(df, table_stats)
+* 4. [✓] get_table_stats(df, variable_stats)
+* 5. [✓] get_missing_diagrams(df, table_stats)
 * 6. [✓] get_sample(df)
-* 7. [to-do] get_duplicates(df, supported_columns)
+* 7. [✓] get_duplicates(df, supported_columns)
  
 Final Implementation Plan : 
 TO-DO
@@ -252,7 +252,7 @@ ___
 Pandas to Spark Changes (old -> new) : 
 * df.dropna(subset=continuous_variables) -> GenericDataframe.dropna
 * for x in targets... ... \ scatter_pairwise(df[x], df[y], x, y) -> GenericDataframe.get_scatter_matrix
-____ 
+
 
 ___
 #### 4. get_table_stats(df, variable_stats)
@@ -260,10 +260,11 @@ Pandas to Spark Changes (old -> new) :
 * len(df) -> GenericDataframe.count 
 * len(df.columns) ->  len(GenericDataframe.get_columns)
 * df.duplicates() -> GenericDataframe.get_duplicates
-
+____ 
 #### 5. get_missing_diagrams
 Missing diagrams relies heavily on the missingno library for plotting -> probably need to find a replacement library that does this well for spark
 Perhaps using koalas libraries will work here
+* To-do - PRs to missingno to enable using a spark backend
 
 ____ 
 #### 6. get_sample(df):
@@ -281,11 +282,12 @@ ____
                 .size()
                 .reset_index(name="count")
                 .nlargest(n_head, "count")
+                -> 
+                GenericDataframe.get_duplicates().groupby().getlargest()
 ____ 
 
-## New Class [DataFrame]
+## New Class - GenericDataFrame
 
-____
 ### GenericDataFrame [Abstract Class]
 Abstract implementation of DataFrame that encapsulates the underlying dataframe (whether its pandas or spark), and depending on the concrete class calls the correct set of functions for that dataframe type. This makes it simple to add new backends as we would just need to create a new concrete DataFrame class (ie KoalasDataFrame) that subclasses this base class and implements all the methods within and it would be profiled seamlessly within the usual workflow.
 
@@ -297,18 +299,16 @@ __Methods__
 * get_columns - get columns of dataframe
 * count - get number of rows in dataframe  (-> mimics spark df.count() syntax, and __len__ implementation below mimics python syntax)
 * is_empty - determine if dataframe is empty
-* get duplicates 
-* correlate_pearson - compute pearson correlation
-* correlate_phik - compute phik correlation
-* correlate_cramer - compute cramer correlation
-* correlate_kendall - compute kendall correlation
-* correlate_spearman - compute spearman correlation
+* get duplicates - get columns that are duplicated of dataframe 
 * dropna - return dataframe with all nans droped
-* [propos as function] get_scatter_matrix - get scatter matrix of dataframe
+* [propose as function] get_scatter_matrix - get scatter matrix of dataframe
+* groupby - return groupby function over a few columns
 
 * __len__ - return .count function
 
 
+
+## Implementations of GenericDataFrame
 ### PandasDataFrame(GenericDataFrame) [Concrete Class]
 contains concrete implementations of the GenericDataFrame for pandas bindings 
 
@@ -327,13 +327,10 @@ def get_columns(self):
     return df.schema.names
 ```
 
-Specific Implementations
-  * correlate_pearson, correlate_spearman- https://spark.apache.org/docs/latest/api/python/_modules/pyspark/ml/stat.html#Correlation
-  * correlate_phik - using phik, podmon and sparkhistogrammar libraries https://nbviewer.jupyter.org/github/kaveio/phik/blob/master/python/phik/notebooks/phik_tutorial_spark.ipynb
-  * correlate_cramers, correlate_kendall - #TO-DO
+
 
 ____
-## New Class [Series]
+## New Class - GenericSeries
 
 ### GenericSeries [Abstract Class]
 Similar to GenericDataFrame, but for the series within the dataframe. Contains functions to profile and compute the series properly.
@@ -345,7 +342,7 @@ Attributes
 * backend -> {"spark","pandas"}
 
 Methods
-* determine_type [class method]
+* determine_type [class method] [largely depend on visions for these functions]
     - replaces get_var_type function, determines the type of the column series using functions like is_boolean, is_numeric.
     - Inner Scoped Functions : 
         - is_boolean
@@ -361,19 +358,10 @@ Methods
     - for pandas .fillna, for spark, likely lazily replace nan here
 * get_memory_usage
 * histogram_compute 
-* describe_series()
-  * describe_numeric_1d(series: pd.Series, series_description: dict)
-  * describe_date_1d(series: pd.Series, series_description: dict)
-  * describe_categorical_1d(series: pd.Series, series_description: dict)
-  * describe_url_1d(series: pd.Series, series_description: dict)
-  * describe_file_1d(series: pd.Series, series_description: dict) 
-  * describe_path_1d(series: pd.Series, series_description: dict) 
-  * describe_image_1d(series: pd.Series, series_description: dict)
-  * describe_boolean_1d(series: pd.Series, series_description: dict)
 
+## Implementations of GenericSeries
 ### SparkSeries(GenericSeries) [Concrete Class]
 Unique Attributes 
-* type -> str, "numeric","boolean"... etc, or None
 
 Unique Methods
 * histogram_compute -(likely use sparkHistogrammer here)ns
@@ -385,4 +373,36 @@ Unique Attributes
 
 Unique Methods
 * get_numeric_stats - if implementation_type == "pandas
+
+## New Class - BaseCorrelation
+### BaseCorrelation [Abstract Class]
+
+* use singledispatchmethod library to enable singledispatchmethod for python version < 3.8
+
+@singledispatchmethod
+def correlate_pearson(self,arg):
+    raise Exception("Not Implemented for Backend")
+    
+@correlate.register(Spark.DataFrame)
+def correlate_pearson(self,arg):
+    """
+    Actual correlation implementation for spark
+    """
+    
+@correlate.register(pandas.DataFrame)
+def correlate_pearson(self,arg):
+
+### SpearmanCorrelation [Abstract Class]
+### PearsonCorrelation [Abstract Class]
+### CramerCorrelation [Abstract Class]
+### KendallCorrelation [Abstract Class]
+### PhiKCorrelation [Abstract Class]
+
+Some correlation resources : 
+  * correlate_pearson, correlate_spearman- https://spark.apache.org/docs/latest/api/python/_modules/pyspark/ml/stat.html#Correlation
+  * correlate_phik - using phik, podmon and sparkhistogrammar libraries https://nbviewer.jupyter.org/github/kaveio/phik/blob/master/python/phik/notebooks/phik_tutorial_spark.ipynb
+  * correlate_cramers, correlate_kendall - #TO-DO
+____
+
+
 
