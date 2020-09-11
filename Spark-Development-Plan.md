@@ -378,7 +378,7 @@ Unique Methods
 ### BaseCorrelation [Abstract Class]
 
 * use singledispatchmethod library to enable singledispatchmethod for python version < 3.8
-
+```
 @singledispatchmethod
 def correlate_pearson(self,arg):
     raise Exception("Not Implemented for Backend")
@@ -391,7 +391,7 @@ def correlate_pearson(self,arg):
     
 @correlate.register(pandas.DataFrame)
 def correlate_pearson(self,arg):
-
+```
 ### SpearmanCorrelation [Abstract Class]
 ### PearsonCorrelation [Abstract Class]
 ### CramerCorrelation [Abstract Class]
