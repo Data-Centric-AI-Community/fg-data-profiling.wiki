@@ -1,5 +1,6 @@
+To find out how to contribute, please join the slack!
 Slack (pandas-profiling): https://join.slack.com/t/pandas-profiling/shared_invite/zt-hfy3iwp2-qEJSItye5QBZf8YGFMaMnQ
-Working branch: https://github.com/chanedwin/pandas-profiling/tree/develop_spark_profiling
+Working branch (to rebase to main lib soon): https://github.com/chanedwin/pandas-profiling/tree/develop_spark_profiling
 
 ### Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
