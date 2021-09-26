@@ -6,15 +6,9 @@ To find out how to contribute, please join the slack!
 ### Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
 
-
 ### Progress
 
-
-Phases : 
-1. [Here] Refactor and implement GenericDataFrame and GenericSeries to enable backend switching, and get library working with 
-2. Refactor and Implement Correlations to enable backend switching
-3. Develop Spark backends for GenericDataframe and Generic Series
-4. Develop Correlations backend for spark
+* Tracked in [Github Project](https://github.com/pandas-profiling/pandas-profiling/projects/3)
 
 ### General Constraints 
 * As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply usual profile report.
