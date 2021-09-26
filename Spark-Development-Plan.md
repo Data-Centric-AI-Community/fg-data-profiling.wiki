@@ -20,7 +20,35 @@ We will try our best to replace all functions that operate on a pandas dataframe
 ### Strategy
 
 
-### Whats left
+### Implementations
 
+Description 
+            "Unsupported": [
+                describe_counts,
+                describe_generic,
+                describe_supported,
+            ],
+            "Numeric": [
+                describe_numeric_1d,
+            ],
+            "DateTime": [
+                describe_date_1d,
+            ],
+            "Categorical": [
+                describe_categorical_1d,
+            ],
+            "Boolean": [],
+            "URL": [
+                describe_url_1d,
+            ],
+            "Path": [
+                describe_path_1d,
+            ],
+            "File": [
+                describe_file_1d,
+            ],
+            "Image": [
+                describe_image_1d,
+            ]
 
 
