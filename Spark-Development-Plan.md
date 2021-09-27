@@ -22,7 +22,7 @@ We will try our best to replace all functions that operate on a pandas dataframe
  * Column Level Profiling
  * Table level
 2. Optimisations and Testing 
-3. Release, bug fixes, redesign for next fix 
+3. Release, bug fixes, reprioritize tasks 
 
 ______
 ## Implementation Details
