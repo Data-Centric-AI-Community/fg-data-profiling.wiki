@@ -8,7 +8,7 @@ Enable pandas-profiling to use a spark backend in order to profile spark datafra
 
 ### Progress
 
-* Tracked in [Github Project](https://github.com/pandas-profiling/pandas-profiling/projects/3)
+* Tracked in [Github Projects](https://github.com/pandas-profiling/pandas-profiling/projects/3)
 
 ### General Constraints 
 * As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply usual profile report.
