@@ -1,7 +1,7 @@
 To find out how to contribute, please join the slack and drop Edwin Chan a message!
 * Slack (pandas-profiling): https://join.slack.com/t/pandas-profiling/shared_invite/zt-hfy3iwp2-qEJSItye5QBZf8YGFMaMnQ
 * Working branch (to rebase to main lib soon): https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch
-* Overview of [design](https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=pandas_profiling_architecture_describe#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73%26export%3Ddownload) (To view, comment)
+* Overview of [design](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing) (To view, comment)
 
 ### Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
@@ -52,3 +52,8 @@ Description
             ]
 
 
+
+###
+Design 
+
+![Design Specs](https://viewer.diagrams.net/?tags=%7B%7D&highlight=0000ff&edit=_blank&layers=1&nav=1&title=pandas_profiling_architecture_describe#Uhttps%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73%26export%3Ddownload)
