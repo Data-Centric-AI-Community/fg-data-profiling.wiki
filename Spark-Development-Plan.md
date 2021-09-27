@@ -36,17 +36,17 @@ Progress : #TODO | issue tracking : #TODO
 
 ##### Column Level Profiling (See [Column Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
-| Native spark type| Visions type map | Description Functions     | Progress| Issue tracking|
-|------------------|------------------|---------------------------| -----|-----|
-| Header      | Unsupported | describe_counts, describe_generic, describe_supported  |done||
-| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)| Numeric| describe_numeric_1d|done||
-| TimestampType,DateType| DateTime| describe_date_1d      |||
-| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType| Categorical| describe_categorical_1d|||
-| BooleanType| Boolean| And more      |||
-| Nil for now| URL| describe_url_1d|||
-| Nil for now| Path| describe_path_1d|||
-| Nil for now| File| describe_file_1d      |||
-| Nil for now| Image| describe_image_1d      |||
+| Visions type map | Description Functions     | Native spark type| Progress| Issue tracking|
+|------------------|---------------------------|------------------| -----|-----|
+| Unsupported | describe_counts, describe_generic, describe_supported  | Header      |done||
+| Numeric| describe_numeric_1d| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)|done||
+| DateTime| describe_date_1d    | TimestampType,DateType  |||
+| Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|||
+| Boolean| nil      | BooleanType|||
+| URL| describe_url_1d| Nil for now|||
+| Path| describe_path_1d| Nil for now|||
+| File| describe_file_1d  | Nil for now    |||
+| Image| describe_image_1d   | Nil for now   |||
 
 
 
