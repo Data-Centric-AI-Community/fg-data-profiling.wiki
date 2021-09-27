@@ -24,7 +24,7 @@ We need to properly set spark default configurations and inject it during profil
 
 2. Description (see Column Level Profiling)
 | Native spark type| Visions type map | Description Functions     |
-|-------|-----------|----------------------------|
+|------------------|------------------|---------------------------|
 | Header      | Unsupported | describe_counts, describe_generic, describe_supported  |
 | Paragraph   | Numeric| describe_numeric_1d|
 | Paragraph   | DateTime| describe_date_1d      |
