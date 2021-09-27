@@ -2,14 +2,11 @@ To find out how to contribute, please join the slack and drop Edwin Chan a messa
 * Slack (pandas-profiling): https://join.slack.com/t/pandas-profiling/shared_invite/zt-hfy3iwp2-qEJSItye5QBZf8YGFMaMnQ
 * Working branch (to rebase to main lib soon): https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch
 * Overview of [design](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing) (To view, comment)
+* Tracked in [Github Projects](https://github.com/pandas-profiling/pandas-profiling/projects/3)
 
 ____ 
 ## Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
-
-## Progress
-
-* Tracked in [Github Projects](https://github.com/pandas-profiling/pandas-profiling/projects/3)
 
 ## General Constraints 
 * As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply usual profile report.
