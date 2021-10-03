@@ -40,9 +40,9 @@ Type explanation : pandas-profiling using the visions typing system, which maps 
 |all types| Unsupported | describe_counts||done||
 |all types| Unsupported | describe_generic||done||
 |all types| Unsupported | describe_supported ||done||
-|Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)| Numeric| describe_numeric_1d| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)|done||
+|Spark numeric types| Numeric| describe_numeric_1d||done||
 |TimestampType| DateTime| describe_date_1d    | TimestampType|In progress||
-|DateType| DateTime| describe_date_1d    | DateType|In progress||
+|DateType| Nil (not in visions)| Nil| Nil|Nil||
 |StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType| Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|In progress||
 |BooleanType| Boolean| nil      | BooleanType|To-Do||
 |Spark String types (StringType,VarcharType,Chartype)| URL| describe_url_1d| Nil for now|Next sprint||
