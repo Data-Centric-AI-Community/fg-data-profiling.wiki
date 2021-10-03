@@ -39,14 +39,14 @@ Progress : #TODO | issue tracking : #TODO
 | Unsupported | describe_generic| Header      |done||
 | Unsupported | describe_supported | Header      |done||
 | Numeric| describe_numeric_1d| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)|done||
-| DateTime| describe_date_1d    | TimestampType|||
-| DateTime| describe_date_1d    | DateType|||
-| Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|||
-| Boolean| nil      | BooleanType|||
-| URL| describe_url_1d| Nil for now|||
-| Path| describe_path_1d| Nil for now|||
-| File| describe_file_1d  | Nil for now    |||
-| Image| describe_image_1d   | Nil for now   |||
+| DateTime| describe_date_1d    | TimestampType|In progress||
+| DateTime| describe_date_1d    | DateType|In progress||
+| Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|In progress||
+| Boolean| nil      | BooleanType|To-Do||
+| URL| describe_url_1d| Nil for now|Next sprint||
+| Path| describe_path_1d| Nil for now|Next sprint||
+| File| describe_file_1d  | Nil for now    |Next sprint||
+| Image| describe_image_1d   | Nil for now   |Next sprint||
 
 
 
