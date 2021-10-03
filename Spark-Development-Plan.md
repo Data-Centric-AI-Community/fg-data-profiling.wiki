@@ -35,9 +35,12 @@ Progress : #TODO | issue tracking : #TODO
 
 | Visions type map | Description Functions     | Native spark type| Progress| Issue tracking|
 |------------------|---------------------------|------------------| -----|-----|
-| Unsupported | describe_counts, describe_generic, describe_supported  | Header      |done||
+| Unsupported | describe_counts| Header      |done||
+| Unsupported | describe_generic| Header      |done||
+| Unsupported | describe_supported | Header      |done||
 | Numeric| describe_numeric_1d| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)|done||
-| DateTime| describe_date_1d    | TimestampType,DateType  |||
+| DateTime| describe_date_1d    | TimestampType|||
+| DateTime| describe_date_1d    | DateType|||
 | Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|||
 | Boolean| nil      | BooleanType|||
 | URL| describe_url_1d| Nil for now|||
