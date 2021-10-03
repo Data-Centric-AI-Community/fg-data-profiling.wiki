@@ -35,15 +35,17 @@ Progress : #TODO | issue tracking : #TODO
 
 Type explanation : pandas-profiling using the visions typing system, which maps a series of spark types to more generic type objects (i.e. [spark TimestampType](https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.sql.types.TimestampType.html) -> [visions DateTime](https://github.com/dylan-profiler/visions/blob/master/src/visions/backends/spark/types/datetime.py) type). The full list of visions types can be found [here](https://github.com/dylan-profiler/visions/tree/9da912b0e18f2fab49ae8fb0eb1d48271cefef8b/src/visions/backends/spark/types). This table below helps us describe the status of profiling for native spark types and their respective visions map type.
 
-|Native spark type| Visions type map | Description Functions     | Progress| Issue tracking|
+|Spark type| Visions type| Description Functions     | Progress| Issue tracking|
 |-------|------------------|---------------------------| -----|-----|
-|all types| Unsupported | describe_counts|done||
-|all types| Unsupported | describe_generic|done||
-|all types| Unsupported | describe_supported |done||
+|All types| Unsupported | describe_counts|done||
+|All types| Unsupported | describe_generic|done||
+|All types| Unsupported | describe_supported |done||
 |Spark numeric types| Numeric| describe_numeric_1d|done||
 |TimestampType| DateTime| describe_date_1d    |In progress||
 |DateType| Nil (not in visions)| Nil|Nil||
-|StringType,VarcharType,Chartype, ArrayType,MapType,BinaryType| Categorical| describe_categorical_1d|In progress||
+|String types (StringType,VarcharType,Chartype)| Categorical| describe_categorical_1d|In progress||
+|Nested types (ArrayType,MapType)| Categorical| describe_categorical_1d|In progress||
+|BinaryType| Categorical| describe_categorical_1d|In progress||
 |BooleanType| Boolean| nil      | To-Do||
 |Spark string types (StringType,VarcharType,Chartype)| URL| describe_url_1d| Next sprint||
 |Spark string types (StringType,VarcharType,Chartype)| Path| describe_path_1d| Next sprint||
