@@ -55,3 +55,8 @@ Progress : #TODO | issue tracking : #TODO
 
 Progress : #TODO | issue tracking : #TODO 
 
+## Getting Started
+
+* Pull spark-branch - https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch. 
+* There is an "example.py" file in tests/backends/spark_backend/ that should run.
+* if you face an import pandas_profiling.utils.str error, you will need to update to the latest version of spark-branch -> https://github.com/pandas-profiling/pandas-profiling/commit/4366508a6d197e88a90f35bb7749447cc44a2bd9
