@@ -29,7 +29,9 @@ ______
 ##### Configurations (See [Configurations](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing)) 
 We need to properly set spark default configurations and inject it during profile time 
 
-Progress : #TODO | issue tracking : #TODO 
+| Description Functions     | Progress| Issue tracking|
+|---------------------------| -----|-----|
+|Config injection |||
 
 ##### Column Level Profiling (See [Column Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
@@ -51,8 +53,22 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 
 ##### Table Level Profiling (See [Table Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
-
-Progress : #TODO | issue tracking : #TODO 
+| Description Functions     | Progress| Issue tracking|
+|---------------------------| -----|-----|
+|Correlations - Spearman|||
+|Correlations - Pearson|||
+|Correlations - Phi-K|||
+|Correlations - Cramer's V|||
+|Correlations - Kendall's|||
+|Scatterplot|||
+|Table stats|||
+|Missing - bar |||
+|Missing - dendrogram |||
+|Missing - heatmap |||
+|Missing - matrix|||
+|Sample|||
+|Duplicates|||
+|Alerts|||
 
 ## Getting Started
 
