@@ -47,10 +47,6 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |Nested types (ArrayType,MapType)| Categorical| describe_categorical_1d|In progress||
 |BinaryType| Categorical| describe_categorical_1d|In progress||
 |BooleanType| Boolean| nil      | To-Do||
-|Spark string types (StringType,VarcharType,Chartype)| URL| describe_url_1d| Next sprint||
-|Spark string types (StringType,VarcharType,Chartype)| Path| describe_path_1d| Next sprint||
-|Spark string types (StringType,VarcharType,Chartype)| File| describe_file_1d  | Next sprint||
-
 
 
 ##### Table Level Profiling (See [Table Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
