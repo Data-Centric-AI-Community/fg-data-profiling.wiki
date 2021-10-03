@@ -9,7 +9,7 @@ ____
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
 
 ## General Constraints 
-* **Use Native Spark Opts** - As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply usual profile report.
+* **Use Native Spark Opts** - As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply the usual profile report.
 * **Do not overload user's spark server** - Also, we need to assume that we can only perform read operations on the spark dataframe, and not modifying/write functions so as not to inadvertently crash the user's spark server.
 
 ## Broad implementation goal 
@@ -31,7 +31,7 @@ We need to properly set spark default configurations and inject it during profil
 
 | Description Functions     | Progress| Issue tracking|
 |---------------------------| -----|-----|
-|Config injection |||
+|Config injection |In progress||
 
 ##### Column Level Profiling (See [Column Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
@@ -44,31 +44,31 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |All types| Unsupported | describe_supported |done||
 |Spark numeric types| Numeric| describe_numeric_1d|done||
 |TimestampType| DateTime| describe_date_1d    |In progress||
-|DateType| Nil (not in visions)| Nil|Nil||
+|DateType| Nil (not in visions)| Nil - not till supported vy visions|Nil||
 |String types (StringType,VarcharType,Chartype)| Categorical| describe_categorical_1d|In progress||
 |Nested types (ArrayType,MapType)| Categorical| describe_categorical_1d|In progress||
 |BinaryType| Categorical| describe_categorical_1d|In progress||
-|BooleanType| Boolean| nil      | To-Do||
+|BooleanType| Boolean| nil      | Later||
 
 
 ##### Table Level Profiling (See [Table Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
 | Description Functions     | Progress| Issue tracking|
 |---------------------------| -----|-----|
-|Correlations - Spearman|||
-|Correlations - Pearson|||
-|Correlations - Phi-K|||
-|Correlations - Cramer's V|||
-|Correlations - Kendall's|||
-|Scatterplot|||
-|Table stats|||
-|Missing - bar |||
-|Missing - dendrogram |||
-|Missing - heatmap |||
-|Missing - matrix|||
-|Sample|||
-|Duplicates|||
-|Alerts|||
+|Correlations - Spearman|done||
+|Correlations - Pearson|done||
+|Correlations - Phi-K|later||
+|Correlations - Cramer's V|later||
+|Correlations - Kendall's|later||
+|Scatterplot|In progress||
+|Table stats|In Progress||
+|Missing - bar |done||
+|Missing - dendrogram |later||
+|Missing - heatmap |later||
+|Missing - matrix|later||
+|Sample|done||
+|Duplicates|done||
+|Alerts|in progress||
 
 ## Getting Started
 
