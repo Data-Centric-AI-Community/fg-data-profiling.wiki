@@ -33,20 +33,22 @@ Progress : #TODO | issue tracking : #TODO
 
 ##### Column Level Profiling (See [Column Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
-| Visions type map | Description Functions     | Native spark type| Progress| Issue tracking|
-|------------------|---------------------------|------------------| -----|-----|
-| Unsupported | describe_counts| Header      |done||
-| Unsupported | describe_generic| Header      |done||
-| Unsupported | describe_supported | Header      |done||
-| Numeric| describe_numeric_1d| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)|done||
-| DateTime| describe_date_1d    | TimestampType|In progress||
-| DateTime| describe_date_1d    | DateType|In progress||
-| Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|In progress||
-| Boolean| nil      | BooleanType|To-Do||
-| URL| describe_url_1d| Nil for now|Next sprint||
-| Path| describe_path_1d| Nil for now|Next sprint||
-| File| describe_file_1d  | Nil for now    |Next sprint||
-| Image| describe_image_1d   | Nil for now   |Next sprint||
+Type explanation : pandas-profiling using the visions typing system, which maps a series of spark types to more generic type objects (i.e. spark TimestampType -> visions DateTime type). The full list of visions types can be found [here](https://github.com/dylan-profiler/visions/tree/9da912b0e18f2fab49ae8fb0eb1d48271cefef8b/src/visions/backends/spark/types). This table below helps us describe the status of profiling for native spark types and their respective visions map type.
+
+|Native spark type| Visions type map | Description Functions     | Native spark type| Progress| Issue tracking|
+|-------|------------------|---------------------------|------------------| -----|-----|
+|all types| Unsupported | describe_counts||done||
+|all types| Unsupported | describe_generic||done||
+|all types| Unsupported | describe_supported ||done||
+|Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)| Numeric| describe_numeric_1d| Spark numeric types (ByteType,ShortType,IntegerType,LongType,FloatType,DoubleType,DecimalType)|done||
+|TimestampType| DateTime| describe_date_1d    | TimestampType|In progress||
+|DateType| DateTime| describe_date_1d    | DateType|In progress||
+|StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType| Categorical| describe_categorical_1d| StringType,VarcharType,Chartype, ArrayType, MapType, BinaryType|In progress||
+|BooleanType| Boolean| nil      | BooleanType|To-Do||
+|Spark String types (StringType,VarcharType,Chartype)| URL| describe_url_1d| Nil for now|Next sprint||
+|Spark String types (StringType,VarcharType,Chartype)| Path| describe_path_1d| Nil for now|Next sprint||
+|Spark String types (StringType,VarcharType,Chartype)| File| describe_file_1d  | Nil for now    |Next sprint||
+|Nil| Image| describe_image_1d   | Nil for now   |Next sprint||
 
 
 
