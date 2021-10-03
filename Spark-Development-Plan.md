@@ -33,7 +33,7 @@ Progress : #TODO | issue tracking : #TODO
 
 ##### Column Level Profiling (See [Column Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
-Type explanation : pandas-profiling using the visions typing system, which maps a series of spark types to more generic type objects (i.e. spark TimestampType -> visions DateTime type). The full list of visions types can be found [here](https://github.com/dylan-profiler/visions/tree/9da912b0e18f2fab49ae8fb0eb1d48271cefef8b/src/visions/backends/spark/types). This table below helps us describe the status of profiling for native spark types and their respective visions map type.
+Type explanation : pandas-profiling using the visions typing system, which maps a series of spark types to more generic type objects (i.e. [spark TimestampType](https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.sql.types.TimestampType.html) -> [visions DateTime](https://github.com/dylan-profiler/visions/blob/master/src/visions/backends/spark/types/datetime.py) type). The full list of visions types can be found [here](https://github.com/dylan-profiler/visions/tree/9da912b0e18f2fab49ae8fb0eb1d48271cefef8b/src/visions/backends/spark/types). This table below helps us describe the status of profiling for native spark types and their respective visions map type.
 
 |Native spark type| Visions type map | Description Functions     | Native spark type| Progress| Issue tracking|
 |-------|------------------|---------------------------|------------------| -----|-----|
