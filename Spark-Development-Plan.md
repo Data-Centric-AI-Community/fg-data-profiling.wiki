@@ -57,7 +57,7 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |---------------------------| -----|-----|
 |Correlations - Spearman|done||
 |Correlations - Pearson|done||
-|Correlations - Phi-K|In progress||
+|Correlations - Phi-K|later||
 |Correlations - Cramer's V|later||
 |Correlations - Kendall's|later||
 |Scatterplot|later||
@@ -68,7 +68,7 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |Missing - matrix|later||
 |Sample|done||
 |Duplicates|done||
-|Alerts|in progress||
+|Alerts|later||
 
 ## Getting Started
 
