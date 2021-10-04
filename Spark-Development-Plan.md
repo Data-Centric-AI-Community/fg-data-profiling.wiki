@@ -44,7 +44,7 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |All types| Unsupported | describe_supported |done||
 |Spark numeric types| Numeric| describe_numeric_1d|done||
 |TimestampType| DateTime| describe_date_1d    |In progress||
-|DateType| Nil (not in visions)| Nil - not till supported vy visions|Nil||
+|DateType| Nil (not in visions)| Nil - not till supported by visions|Nil||
 |String types (StringType,VarcharType,Chartype)| Categorical| describe_categorical_1d|In progress||
 |Nested types (ArrayType,MapType)| Categorical| describe_categorical_1d|In progress||
 |BinaryType| Categorical| describe_categorical_1d|In progress||
