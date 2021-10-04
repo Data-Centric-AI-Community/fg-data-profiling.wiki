@@ -43,11 +43,11 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |All types| Unsupported | describe_generic|done||
 |All types| Unsupported | describe_supported |done||
 |Spark numeric types| Numeric| describe_numeric_1d|done||
-|TimestampType| DateTime| describe_date_1d    |In progress||
+|TimestampType| DateTime| describe_date_1d    |In progress|https://github.com/pandas-profiling/pandas-profiling/issues/844|
 |DateType| Nil (not in visions)| Nil - not till supported by visions|Nil||
-|String types (StringType,VarcharType,Chartype)| Categorical| describe_categorical_1d|In progress||
-|Nested types (ArrayType,MapType)| Categorical| describe_categorical_1d|In progress||
-|BinaryType| Categorical| describe_categorical_1d|In progress||
+|String types (StringType,VarcharType,Chartype)| Categorical| describe_categorical_1d|In progress|https://github.com/pandas-profiling/pandas-profiling/issues/843|
+|Nested types (ArrayType,MapType)| Categorical| describe_categorical_1d|In progress|https://github.com/pandas-profiling/pandas-profiling/issues/843|
+|BinaryType| Categorical| describe_categorical_1d|In progress|https://github.com/pandas-profiling/pandas-profiling/issues/843|
 |BooleanType| Boolean| nil      | done||
 
 
@@ -57,15 +57,15 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |---------------------------| -----|-----|
 |Correlations - Spearman|done||
 |Correlations - Pearson|done||
-|Correlations - Phi-K|later||
-|Correlations - Cramer's V|later||
-|Correlations - Kendall's|later||
-|Scatterplot|later||
+|Correlations - Phi-K|help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/847|
+|Correlations - Cramer's V|help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/847|
+|Correlations - Kendall's|help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/847|
+|Scatterplot|help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/849|
 |Table stats|done||
 |Missing - bar |done||
-|Missing - dendrogram |later||
-|Missing - heatmap |later||
-|Missing - matrix|later||
+|Missing - dendrogram |help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/848|
+|Missing - heatmap |help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/848|
+|Missing - matrix|help wanted!|https://github.com/pandas-profiling/pandas-profiling/issues/848|
 |Sample|done||
 |Duplicates|done||
 |Alerts|done||
