@@ -68,7 +68,7 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |Missing - matrix|later||
 |Sample|done||
 |Duplicates|done||
-|Alerts|later||
+|Alerts|done||
 
 ## Getting Started
 
