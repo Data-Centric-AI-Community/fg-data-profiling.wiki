@@ -75,3 +75,9 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 * Pull spark-branch - https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch. 
 * There is an "example.py" file in tests/backends/spark_backend/ that should run.
 * if you face an import pandas_profiling.utils.str error, you will need to update to the latest version of spark-branch -> https://github.com/pandas-profiling/pandas-profiling/commit/4366508a6d197e88a90f35bb7749447cc44a2bd9
+
+## Specific software patterns
+
+### multimethod
+
+The [multimethod library](https://pypi.org/project/multimethod/) is the main dispatcher for allowing a function to decide if it should use the pandas or spark implementation of a function. This allows us to abstract the implementation and underlying engine of a function (spark functions vs pandas functions) from how its called (see (get_series_descriptions)[https://github.com/pandas-profiling/pandas-profiling/blob/4366508a6d197e88a90f35bb7749447cc44a2bd9/src/pandas_profiling/model/describe.py#L72] and their respective implementations in (pandas)[https://github.com/pandas-profiling/pandas-profiling/blob/4366508a6d197e88a90f35bb7749447cc44a2bd9/src/pandas_profiling/model/pandas/summary_pandas.py#L54] and (spark)[https://github.com/pandas-profiling/pandas-profiling/blob/4366508a6d197e88a90f35bb7749447cc44a2bd9/src/pandas_profiling/model/spark/summary_spark.py#L60])
