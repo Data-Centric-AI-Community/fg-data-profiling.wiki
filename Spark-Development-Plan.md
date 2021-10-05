@@ -15,7 +15,7 @@ ____
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
 
 ## General Constraints 
-* **Use Native Spark Opts** - As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply the usual profile report.
+* **Use native spark opts** - As much as possible, use spark.sql and native spark dataframe functions. Do not bring data to local - because if we can, we could just use .toPandas() and apply the usual profile report.
 * **Do not overload user's spark server** - Also, we need to assume that we can only perform read operations on the spark dataframe, and not modifying/write functions so as not to inadvertently crash the user's spark server.
 
 ## Broad implementation goal 
