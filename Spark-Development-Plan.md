@@ -6,7 +6,7 @@ To find out how to contribute, please join the slack and drop Edwin Chan a messa
 
 ## Rough Timeline
 
-* Oct 21 - build MVP features - describe Categorical/TimeStamp
+* Oct 21 - build MVP features - config injection, describe Categorical/TimeStamp
 * Oct/Nov 21 - testing and optimisation
 * Early Dec 21 - release!
 
