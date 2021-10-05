@@ -6,9 +6,9 @@ To find out how to contribute, please join the slack and drop Edwin Chan a messa
 
 ## Rough Timeline
 
-* Oct - build MVP features - describe Categorical/TimeStamp
-* Oct/Nov - testing and optimisation
-* Early Dec - release!
+* Oct 21 - build MVP features - describe Categorical/TimeStamp
+* Oct/Nov 21 - testing and optimisation
+* Early Dec 21 - release!
 
 ____ 
 ## Objective 
