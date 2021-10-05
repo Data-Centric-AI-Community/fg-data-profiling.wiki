@@ -31,6 +31,11 @@ We will try our best to replace all functions that operate on a pandas dataframe
 3. Release, bug fixes, reprioritize tasks 
 
 ______
+## Design Overview
+
+Ref [design diagram](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing)
+
+______
 ## Implementation Details
 ##### Configurations (See [Configurations](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing)) 
 We need to properly set spark default configurations and inject it during profile time 
