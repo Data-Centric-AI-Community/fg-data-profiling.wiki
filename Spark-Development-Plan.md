@@ -35,9 +35,9 @@ ______
 ##### Configurations (See [Configurations](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing)) 
 We need to properly set spark default configurations and inject it during profile time 
 
-| Description Functions     | Progress| Issue tracking|
-|---------------------------| -----|-----|
-|Config injection |In progress||
+| Description Functions     | Progress|
+|---------------------------| -----|
+|Config injection |[In progress](https://github.com/pandas-profiling/pandas-profiling/projects/3)|
 
 ##### Column Level Profiling (See [Column Level Profiling](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing))
 
