@@ -4,6 +4,12 @@ To find out how to contribute, please join the slack and drop Edwin Chan a messa
 * Overview of [design](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing) (To view, comment)
 * See [Github Projects](https://github.com/pandas-profiling/pandas-profiling/projects/3) for open issues!
 
+## Rough Timeline
+
+* Oct - build MVP features - describe Categorical/TimeStamp
+* Oct/Nov - testing and optimisation
+* Early Dec - release!
+
 ____ 
 ## Objective 
 Enable pandas-profiling to use a spark backend in order to profile spark dataframes
