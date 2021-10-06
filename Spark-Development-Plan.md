@@ -30,6 +30,11 @@ We will try our best to replace all functions that operate on a pandas dataframe
 2. Optimisations and Testing 
 3. Release, bug fixes, reprioritize tasks 
 
+## Getting Started
+
+* Pull spark-branch - https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch. 
+* There is an "example.py" file in tests/backends/spark_backend/ that should run.
+* if you face an import pandas_profiling.utils.str error, you will need to update to the latest version of spark-branch -> https://github.com/pandas-profiling/pandas-profiling/commit/4366508a6d197e88a90f35bb7749447cc44a2bd9
 ______
 ## Design Overview
 
@@ -80,12 +85,6 @@ A explanation on types : The pandas-profiling libraries uses the visions typing 
 |Sample|done|
 |Duplicates|done|
 |Alerts|done|
-
-## Getting Started
-
-* Pull spark-branch - https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch. 
-* There is an "example.py" file in tests/backends/spark_backend/ that should run.
-* if you face an import pandas_profiling.utils.str error, you will need to update to the latest version of spark-branch -> https://github.com/pandas-profiling/pandas-profiling/commit/4366508a6d197e88a90f35bb7749447cc44a2bd9
 
 ## Specific software patterns
 
