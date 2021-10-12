@@ -1,5 +1,5 @@
 To find out how to contribute, please join the slack and drop Edwin Chan a message or join the #feat-spark-profiling channel!
-* [Slack](https://join.slack.com/t/pandas-profiling/shared_invite/zt-hfy3iwp2-qEJSItye5QBZf8YGFMaMnQ)
+* [Slack](https://join.slack.com/t/pandas-profiling/shared_invite/zt-oe5ol4yc-YtbOxNBGUCb~v73TamRLuA)
 * [Working branch](https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch) 
 * Overview of [design](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing) (To view, comment)
 * See [Github Projects](https://github.com/pandas-profiling/pandas-profiling/projects/3) for open issues!
