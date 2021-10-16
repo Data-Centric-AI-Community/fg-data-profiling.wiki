@@ -3,7 +3,6 @@ To find out how to contribute, please join the slack and drop Edwin Chan a messa
 * [Working branch](https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch) 
 * Overview of [design](https://drive.google.com/file/d/1jyIwE3mGTwWeInV_Gr0T5tpCzheLFh73/view?usp=sharing) (To view, comment)
 * See [Github Projects](https://github.com/pandas-profiling/pandas-profiling/projects/3) for open issues!
-
 ## Rough Timeline
 
 * Oct 21 - build MVP features - config injection, describe Categorical/TimeStamp
