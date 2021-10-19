@@ -32,7 +32,7 @@ We will try our best to replace all functions that operate on a pandas dataframe
 ## Getting Started
 
 * Pull spark-branch - https://github.com/pandas-profiling/pandas-profiling/tree/spark-branch. 
-* There is an "example.py" file in tests/backends/spark_backend/ that should run.
+* There is an [example.py](https://github.com/pandas-profiling/pandas-profiling/blob/spark-branch/tests/backends/spark_backend/example.py) file in tests/backends/spark_backend/ that should run.
 * if you face an import pandas_profiling.utils.str error, you will need to update to the latest version of spark-branch -> https://github.com/pandas-profiling/pandas-profiling/commit/4366508a6d197e88a90f35bb7749447cc44a2bd9
 * You will also need to change the sparkmon parameter `weburl = "http://<YOUR.IP.ADDRESS>:4040"` to your own ipaddress (e.g http://125.64.23.10:4040) to use sparkmonitoring tools
 
