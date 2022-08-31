@@ -1,6 +1,7 @@
-Welcome to the pandas-profiling wiki!
+## Development Guide
 
-### [Spark Development Strategy (Help Wanted!)](https://github.com/pandas-profiling/pandas-profiling/wiki/Spark-Development-Plan)
+1. Installing spark locally
 
-### Useful Links
-* [Slack Channel](https://join.slack.com/t/pandas-profiling/shared_invite/zt-oe5ol4yc-YtbOxNBGUCb~v73TamRLuA) - For interest in contributing!
+Mac - https://mungingdata.com/pyspark/install-delta-lake-jupyter-conda-mac/
+Windows - 
+Linux - 
