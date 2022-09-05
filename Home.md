@@ -45,6 +45,6 @@ tests/backends/spark_backend/example.py
 
 Don’t worry about any errors you see for now - as long as the report builds properly.
 
-![Screenshot 2022-09-06 at 12.25.21 AM.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/734eddd2-e2a6-4d72-9343-11893710a431/Screenshot_2022-09-06_at_12.25.21_AM.png)
+![image](https://user-images.githubusercontent.com/17007874/188490035-2ce8243a-072b-48de-8a12-b6e0139faa5a.png)
 
-![Screenshot 2022-09-06 at 12.25.49 AM.png](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/894c9da0-0e9d-4c98-9016-62e2a0bad6b8/Screenshot_2022-09-06_at_12.25.49_AM.png)
+![image](https://user-images.githubusercontent.com/17007874/188490024-67976ba5-6f44-4b36-a2fa-37fb1386ba58.png)
