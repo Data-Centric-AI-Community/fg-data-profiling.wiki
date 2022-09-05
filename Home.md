@@ -1,6 +1,6 @@
 ## Development Guide
 
-### Getting Started
+### Getting Started on spark development (spark-branch!)
 
 1. Installing system requirements (spark, java, anaconda)
 
