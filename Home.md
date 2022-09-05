@@ -23,7 +23,7 @@ curl https://archive.apache.org/dist/spark/spark-${SPARK_VERSION}/spark-${SPARK_
 cd ${SPARK_DIRECTORY} && tar -xvzf spark.tgz && mv spark-${SPARK_VERSION}-bin-hadoop${HADOOP_VERSION} spark
 ```
 
-1. Installing python library requirements in a conda env. Pull [[spark-branch](https://github.com/ydataai/pandas-profiling/tree/spark-branch)](https://github.com/ydataai/pandas-profiling/tree/spark-branch) and run
+2. Installing python library requirements in a conda env. Pull [[spark-branch](https://github.com/ydataai/pandas-profiling/tree/spark-branch)](https://github.com/ydataai/pandas-profiling/tree/spark-branch) and run
 
 ```bash
 conda env create -f venv/spark.yml
@@ -37,7 +37,7 @@ then activate the environment using
 source activate spark-env
 ```
 
-1. Finally, run the command which should execute and provide profiling for some spark data
+3. Finally, run the command which should execute and provide profiling for some spark data
 
 ```bash
 tests/backends/spark_backend/example.py
